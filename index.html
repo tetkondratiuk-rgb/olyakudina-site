@@ -886,6 +886,14 @@
       }
       .hero-subtitle { max-width: 400px; }
     }
+    /* Closer to square, the photo fills by height and gets cropped at the sides:
+       slide it left just enough that Olya's shoulder stays inside the frame */
+    @media (max-width: 900px) and (orientation: landscape) and (max-aspect-ratio: 4/3) {
+      .hero-bg { background-position: 30% 18%; }
+    }
+    @media (max-width: 900px) and (orientation: landscape) and (max-aspect-ratio: 6/5) {
+      .hero-bg { background-position: 50% 18%; }
+    }
   </style>
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   <!-- PostHog analytics (EU Cloud, cookieless: nothing stored in the browser) -->
