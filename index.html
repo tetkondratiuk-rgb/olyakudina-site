@@ -122,7 +122,9 @@
       inset: -15% 0;
       background-image: url('./hero-new-wide.jpg');
       background-size: cover;
-      background-position: 45% center;
+      /* Anchor near the top (not centre) so the head stays below the fixed
+         menu on wide, short screens such as 13–14" laptops */
+      background-position: 45% 18%;
       will-change: transform;
     }
 
