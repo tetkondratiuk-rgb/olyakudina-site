@@ -56,7 +56,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./hero-new-wide.jpg" media="(min-width: 901px)" />
-  <link rel="preload" as="image" href="./hero-new-mobile.jpg" media="(max-width: 900px)" />
+  <link rel="preload" as="image" href="./hero-new-wide.jpg" media="(max-width: 900px) and (orientation: landscape)" />
+  <link rel="preload" as="image" href="./hero-new-mobile.jpg" media="(max-width: 900px) and (orientation: portrait)" />
 
   <link rel="stylesheet" href="./styles.css" />
   <script>
@@ -858,6 +859,32 @@
         );
       }
       .hero-inner { padding-bottom: var(--s5); }
+    }
+
+    /* Narrow but landscape (zoomed-in laptops, landscape tablets and phones):
+       the upright photo would be cropped to a huge face under the text,
+       so use the desktop layout — wide photo with Olya on the right, text on the left */
+    @media (max-width: 900px) and (orientation: landscape) {
+      .hero-bg {
+        background-image: url('./hero-new-wide.jpg');
+        background-position: 0% 18%;
+      }
+      .hero-bg::after {
+        background: linear-gradient(
+          to right,
+          rgba(12, 9, 5, 0.92) 0%,
+          rgba(12, 9, 5, 0.80) 34%,
+          rgba(12, 9, 5, 0.46) 56%,
+          rgba(12, 9, 5, 0.14) 76%,
+          rgba(12, 9, 5, 0.04) 100%
+        );
+      }
+      .hero-inner {
+        align-self: center;
+        padding-top: var(--nav-h);
+        padding-bottom: 0;
+      }
+      .hero-subtitle { max-width: 400px; }
     }
   </style>
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
